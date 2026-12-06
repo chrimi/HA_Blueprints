@@ -1491,15 +1491,15 @@ variables:
     {% endif %}
 # Get the angle.
   angle: >
-    {% if trigger.payload_json.action_angle is number %}
-      {{ trigger.payload_json.action_angle | float(0.0) }}
+    {% if trigger.payload_json.get('action_angle') is number %}
+      {{ trigger.payload_json.get('action_angle') | float(0.0) }}
     {% else %}
       0.0
     {% endif %}
 # Get the side.
   side: >
-    {% if trigger.payload_json.side is number %}
-      {{ trigger.payload_json.side | int(0) }}
+    {% if trigger.payload_json.get('side') is number %}
+      {{ trigger.payload_json.get('side') | int(0) }}
     {% else %}
       0
     {% endif %}
